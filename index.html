@@ -13,19 +13,19 @@
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="ココキタ - いつ、どこに来たか、一目で分かる訪問記録アプリ。暗号署名により改ざんを防止し、偽装位置情報も検出。">
+    <meta name="description" content="ココキタ - 「今ここに来た」をワンタップで記録できる訪問記録アプリ。写真やメモで行った場所の記録帳を作れるほか、聖地巡礼・スタンプラリーも楽しめます。">
 
     <!-- Favicon -->
-    <link rel="icon" type="image/png" sizes="32x32" href="kokita_irodori_blue_icon.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="kokita_irodori_blue_icon.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="kokita_irodori_blue_icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="kokita_irodori_icon.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="kokita_irodori_icon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="kokita_irodori_icon.png">
 
-    <title>ココキタ - 訪問記録アプリ</title>
+    <title>ココキタ - 訪問記録＆聖地巡礼アプリ</title>
 
     <!-- OGP (Open Graph Protocol) メタタグ -->
-    <meta property="og:title" content="ココキタ - 訪問記録アプリ">
-    <meta property="og:description" content="いつ、どこに来たか、一目で分かる訪問記録アプリ。暗号署名により改ざんを防止し、偽装位置情報も検出。すべてのデータはデバイス内に安全に保存されます。">
-    <meta property="og:image" content="https://kokokita.irodoriq.com/kokita_irodori_blue_icon.png">
+    <meta property="og:title" content="ココキタ - 訪問記録＆聖地巡礼アプリ">
+    <meta property="og:description" content="「今ここに来た」をワンタップで記録できる訪問記録アプリ。写真・メモ・一緒に行った人を添えて、行った場所の記録帳を作れます。アニメや映画の舞台をめぐる聖地巡礼・スタンプラリー機能も搭載。記録は端末内に保存されます。">
+    <meta property="og:image" content="https://kokokita.irodoriq.com/kokita_irodori_icon.png">
     <meta property="og:url" content="https://kokokita.irodoriq.com">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="ココキタ">
@@ -33,9 +33,9 @@
 
     <!-- Twitter Card メタタグ -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="ココキタ - 訪問記録アプリ">
-    <meta name="twitter:description" content="いつ、どこに来たか、一目で分かる訪問記録アプリ。暗号署名により改ざんを防止し、偽装位置情報も検出。">
-    <meta name="twitter:image" content="https://kokokita.irodoriq.com/kokita_irodori_blue_icon.png">
+    <meta name="twitter:title" content="ココキタ - 訪問記録＆聖地巡礼アプリ">
+    <meta name="twitter:description" content="「今ここに来た」をワンタップで記録できる訪問記録アプリ。写真やメモで行った場所の記録帳を作れるほか、聖地巡礼・スタンプラリーも楽しめます。">
+    <meta name="twitter:image" content="https://kokokita.irodoriq.com/kokita_irodori_icon.png">
 
     <!-- Canonical URL -->
     <link rel="canonical" href="https://kokokita.irodoriq.com/">
@@ -46,11 +46,12 @@
         "@context": "https://schema.org",
         "@type": "SoftwareApplication",
         "name": "ココキタ",
-        "description": "いつ、どこに来たか、一目で分かる訪問記録アプリ。暗号署名により改ざんを防止し、偽装位置情報も検出。すべてのデータはデバイス内に安全に保存されます。",
+        "description": "「今ここに来た」をワンタップで記録できる訪問記録アプリ。写真・メモ・一緒に行った人を添えて、行った場所の記録帳を作れます。アニメや映画の舞台をめぐる聖地巡礼・スタンプラリー機能も搭載。記録は端末内に保存されます。",
+        "operatingSystem": "iOS 17.0 or later",
+        "inLanguage": ["ja", "en"],
         "applicationCategory": "LifestyleApplication",
-        "operatingSystem": "iOS",
         "url": "https://kokokita.irodoriq.com/",
-        "image": "https://kokokita.irodoriq.com/kokita_irodori_blue_icon.png",
+        "image": "https://kokokita.irodoriq.com/kokita_irodori_icon.png",
         "author": {
             "@type": "Organization",
             "name": "ココキタ"
@@ -78,6 +79,12 @@
         :root {
             --primary-color: #007AFF;
             --secondary-color: #5856D6;
+            /* モード別テーマカラー（アプリに準拠） */
+            --record-color: #007AFF;      /* 記録モード */
+            --pilgrim-color: #5856D6;     /* 巡礼モード */
+            --record-tint: #EEF5FF;
+            --pilgrim-tint: #F2F1FD;
+            --brand-gradient: linear-gradient(135deg, #007AFF 0%, #5856D6 100%);
             --text-dark: #1d1d1f;
             --text-light: #6e6e73;
             --bg-light: #f5f5f7;
@@ -153,7 +160,7 @@
 
         /* ヒーローセクション */
         .hero {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: var(--brand-gradient);
             color: var(--white);
             padding: 6rem 2rem;
             text-align: center;
@@ -310,7 +317,7 @@
 
         /* セキュリティセクション */
         .security {
-            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            background: linear-gradient(135deg, #0a2a5e 0%, #25226b 100%);
             color: var(--white);
         }
 
@@ -364,7 +371,7 @@
 
         /* CTAセクション */
         .cta-section {
-            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            background: var(--brand-gradient);
             color: var(--white);
             text-align: center;
             padding: 5rem 2rem;
@@ -383,7 +390,7 @@
 
         .cta-section .cta-button {
             background: var(--white);
-            color: #f5576c;
+            color: var(--pilgrim-color);
         }
 
         .cta-icon {
@@ -712,7 +719,7 @@
 
         .screenshot-number {
             display: inline-block;
-            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            background: var(--record-color);
             color: var(--white);
             width: 40px;
             height: 40px;
@@ -848,6 +855,256 @@
             }
         }
 
+        /* スクリーンショット仮置き（差し替え用プレースホルダー） */
+        .screenshot-placeholder {
+            width: 100%;
+            max-width: 280px;
+            aspect-ratio: 9 / 19.5;
+            margin: 0 auto;
+            border-radius: 32px;
+            border: 2px dashed #c7c7cc;
+            background: var(--white);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 1.5rem;
+            text-align: center;
+            color: var(--text-light);
+        }
+
+        .screenshot-placeholder .ph-icon {
+            font-size: 2.5rem;
+            opacity: 0.6;
+        }
+
+        .screenshot-placeholder .ph-title {
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .screenshot-placeholder .ph-note {
+            font-size: 0.8rem;
+        }
+
+        .badge-premium {
+            display: inline-block;
+            background: linear-gradient(135deg, #f7b733, #fc4a1a);
+            color: var(--white);
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 0.15rem 0.6rem;
+            border-radius: 50px;
+            vertical-align: middle;
+            margin-left: 0.4rem;
+        }
+
+        /* ヒーロー補足 */
+        .hero-tags {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 1.5rem;
+            list-style: none;
+        }
+
+        .hero-tags li {
+            background: rgba(255, 255, 255, 0.18);
+            padding: 0.3rem 0.9rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+        }
+
+        /* 2つのモード */
+        .modes {
+            background: var(--white);
+        }
+
+        .modes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .mode-card {
+            background: var(--record-tint);
+            border-radius: 20px;
+            padding: 2.5rem 2rem;
+            border-top: 6px solid var(--primary-color);
+        }
+
+        .mode-card.pilgrimage {
+            background: var(--pilgrim-tint);
+            border-top-color: var(--pilgrim-color);
+        }
+
+        .mode-card h3 {
+            color: var(--record-color);
+        }
+
+        .mode-card.pilgrimage h3 {
+            color: var(--pilgrim-color);
+        }
+
+        .mode-card .mode-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .mode-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .mode-card .mode-target {
+            color: var(--text-light);
+            margin-bottom: 1.25rem;
+        }
+
+        .mode-card ul {
+            list-style: none;
+        }
+
+        .mode-card li {
+            padding: 0.4rem 0 0.4rem 1.5rem;
+            position: relative;
+        }
+
+        .mode-card li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--primary-color);
+            font-weight: 700;
+        }
+
+        .mode-card.pilgrimage li::before {
+            color: var(--pilgrim-color);
+        }
+
+        .modes-note {
+            text-align: center;
+            color: var(--text-light);
+            margin-top: 2rem;
+        }
+
+        /* 記録モードの使い方セクション */
+        #screenshots {
+            background: var(--record-tint);
+        }
+
+        /* セクション見出し上のモード表示 */
+        .mode-pill {
+            display: block;
+            width: fit-content;
+            margin: 0 auto 0.75rem;
+            padding: 0.25rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--white);
+            background: var(--record-color);
+        }
+
+        .mode-pill.pilgrim {
+            background: var(--pilgrim-color);
+        }
+
+        /* 聖地巡礼セクション */
+        .pilgrimage {
+            background: var(--pilgrim-tint);
+        }
+
+        .pilgrimage .screenshot-number {
+            background: var(--pilgrim-color);
+        }
+
+        .pilgrimage .capability-item {
+            border-left-color: var(--pilgrim-color);
+        }
+
+        .pilgrimage .capability-item h4 {
+            color: var(--pilgrim-color);
+        }
+
+        .sub-heading {
+            font-size: 1.6rem;
+            text-align: center;
+            margin: 4rem 0 2rem;
+        }
+
+        /* 料金プラン */
+        .premium {
+            background: var(--white);
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .plan-card {
+            border-radius: 20px;
+            padding: 2.5rem 2rem;
+            background: var(--bg-light);
+        }
+
+        .plan-card.featured {
+            background: var(--brand-gradient);
+            color: var(--white);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .plan-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .plan-card .plan-desc {
+            opacity: 0.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .plan-card ul {
+            list-style: none;
+        }
+
+        .plan-card li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(128, 128, 128, 0.2);
+        }
+
+        .plan-card li:last-child {
+            border-bottom: none;
+        }
+
+        .plan-note {
+            text-align: center;
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-top: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .modes-grid,
+            .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .screenshot-placeholder {
+                max-width: 240px;
+            }
+
+            .sub-heading {
+                font-size: 1.3rem;
+            }
+        }
+
         /* スムーススクロール */
         html {
             scroll-behavior: smooth;
@@ -865,11 +1122,13 @@
     <div class="mobile-menu">
         <div class="mobile-menu-content">
             <ul class="mobile-menu-links">
+                <li><a href="#modes" onclick="document.getElementById('menu-toggle').checked = false">2つのモード</a></li>
                 <li><a href="#screenshots" onclick="document.getElementById('menu-toggle').checked = false">使い方</a></li>
+                <li><a href="#pilgrimage" onclick="document.getElementById('menu-toggle').checked = false">聖地巡礼</a></li>
                 <li><a href="#features" onclick="document.getElementById('menu-toggle').checked = false">特徴</a></li>
                 <li><a href="#capabilities" onclick="document.getElementById('menu-toggle').checked = false">機能</a></li>
-                <li><a href="#security" onclick="document.getElementById('menu-toggle').checked = false">セキュリティ</a></li>
-                <li><a href="#recommended" onclick="document.getElementById('menu-toggle').checked = false">おすすめ</a></li>
+                <li><a href="#security" onclick="document.getElementById('menu-toggle').checked = false">安心・プライバシー</a></li>
+                <li><a href="#premium" onclick="document.getElementById('menu-toggle').checked = false">料金プラン</a></li>
                 <li><a href="#download" onclick="document.getElementById('menu-toggle').checked = false">ダウンロード</a></li>
             </ul>
 
@@ -877,16 +1136,16 @@
             <div class="mobile-share-section">
                 <h4>Share</h4>
                 <div class="mobile-share-buttons">
-                    <a href="https://twitter.com/intent/tweet?text=ココキタ%20-%20いつ、どこに来たか、一目で分かる訪問記録アプリ&url=https://kokokita.irodoriq.com" class="share-button share-button-twitter" target="_blank" rel="noopener noreferrer" title="Xでシェア">
+                    <a href="https://twitter.com/intent/tweet?text=ココキタ%20-%20「今ここに来た」をワンタップで記録。訪問記録＆聖地巡礼アプリ&url=https://kokokita.irodoriq.com" class="share-button share-button-twitter" target="_blank" rel="noopener noreferrer" title="Xでシェア">
                         X
                     </a>
                     <a href="https://www.facebook.com/sharer/sharer.php?u=https://kokokita.irodoriq.com" class="share-button share-button-facebook" target="_blank" rel="noopener noreferrer" title="Facebookでシェア">
                         f
                     </a>
-                    <a href="https://line.me/R/msg/text/?ココキタ%20-%20いつ、どこに来たか、一目で分かる訪問記録アプリ%20https://kokokita.irodoriq.com" class="share-button share-button-line" target="_blank" rel="noopener noreferrer" title="LINEで送る">
+                    <a href="https://line.me/R/msg/text/?ココキタ%20-%20「今ここに来た」をワンタップで記録。訪問記録＆聖地巡礼アプリ%20https://kokokita.irodoriq.com" class="share-button share-button-line" target="_blank" rel="noopener noreferrer" title="LINEで送る">
                         L
                     </a>
-                    <a href="mailto:?subject=ココキタ - 訪問記録アプリのご紹介&body=いつ、どこに来たか、一目で分かる訪問記録アプリ「ココキタ」をご紹介します。%0A%0Ahttps://kokokita.irodoriq.com" class="share-button share-button-email" title="メールで送る">
+                    <a href="mailto:?subject=ココキタ - 訪問記録＆聖地巡礼アプリのご紹介&body=「今ここに来た」をワンタップで記録できる訪問記録＆聖地巡礼アプリ「ココキタ」をご紹介します。%0A%0Ahttps://kokokita.irodoriq.com" class="share-button share-button-email" title="メールで送る">
                         @
                     </a>
                 </div>
@@ -924,34 +1183,34 @@
     <header>
         <div class="header-container">
             <a href="#" class="logo">
-                <img src="kokita_irodori_blue_icon.png" alt="ココキタアイコン" class="logo-icon">
+                <img src="kokita_irodori_icon.png" alt="ココキタアイコン" class="logo-icon">
                 <span>ココキタ</span>
             </a>
             <div class="header-right">
                 <nav>
                     <ul class="nav-links">
                         <li><a href="#screenshots">使い方</a></li>
+                        <li><a href="#pilgrimage">聖地巡礼</a></li>
                         <li><a href="#features">特徴</a></li>
                         <li><a href="#capabilities">機能</a></li>
-                        <li><a href="#security">セキュリティ</a></li>
-                        <li><a href="#recommended">おすすめ</a></li>
-                        <li><a href="/support/">サポート・お問い合わせ</a></li>
+                        <li><a href="#premium">料金</a></li>
+                        <li><a href="/support/">サポート</a></li>
                     </ul>
                 </nav>
                 <!-- SNS共有 -->
                 <div class="share-section">
                     <div class="share-label">Share</div>
                     <div class="share-buttons">
-                        <a href="https://twitter.com/intent/tweet?text=ココキタ%20-%20いつ、どこに来たか、一目で分かる訪問記録アプリ&url=https://kokokita.irodoriq.com" class="share-button share-button-twitter" target="_blank" rel="noopener noreferrer" title="Xでシェア">
+                        <a href="https://twitter.com/intent/tweet?text=ココキタ%20-%20「今ここに来た」をワンタップで記録。訪問記録＆聖地巡礼アプリ&url=https://kokokita.irodoriq.com" class="share-button share-button-twitter" target="_blank" rel="noopener noreferrer" title="Xでシェア">
                             X
                         </a>
                         <a href="https://www.facebook.com/sharer/sharer.php?u=https://kokokita.irodoriq.com" class="share-button share-button-facebook" target="_blank" rel="noopener noreferrer" title="Facebookでシェア">
                             f
                         </a>
-                        <a href="https://line.me/R/msg/text/?ココキタ%20-%20いつ、どこに来たか、一目で分かる訪問記録アプリ%20https://kokokita.irodoriq.com" class="share-button share-button-line" target="_blank" rel="noopener noreferrer" title="LINEで送る">
+                        <a href="https://line.me/R/msg/text/?ココキタ%20-%20「今ここに来た」をワンタップで記録。訪問記録＆聖地巡礼アプリ%20https://kokokita.irodoriq.com" class="share-button share-button-line" target="_blank" rel="noopener noreferrer" title="LINEで送る">
                             L
                         </a>
-                        <a href="mailto:?subject=ココキタ - 訪問記録アプリのご紹介&body=いつ、どこに来たか、一目で分かる訪問記録アプリ「ココキタ」をご紹介します。%0A%0Ahttps://kokokita.irodoriq.com" class="share-button share-button-email" title="メールで送る">
+                        <a href="mailto:?subject=ココキタ - 訪問記録＆聖地巡礼アプリのご紹介&body=「今ここに来た」をワンタップで記録できる訪問記録＆聖地巡礼アプリ「ココキタ」をご紹介します。%0A%0Ahttps://kokokita.irodoriq.com" class="share-button share-button-email" title="メールで送る">
                             @
                         </a>
                     </div>
@@ -969,61 +1228,190 @@
     <!-- ヒーローセクション -->
     <section class="hero">
         <div class="hero-content">
-            <img src="kokita_irodori_blue_icon.png" alt="ココキタアプリアイコン" class="hero-icon">
+            <img src="kokita_irodori_icon.png" alt="ココキタアプリアイコン" class="hero-icon">
             <h1>ココキタ</h1>
-            <p>いつ、どこに来たか、一目で分かる訪問記録アプリ</p>
+            <p>「今ここに来た」をワンタップで記録。<br>行った場所の記録帳も、聖地巡礼・スタンプラリーも、これひとつで。</p>
             <a href="https://apps.apple.com/jp/app/id6755731775" class="cta-button" target="_blank" rel="noopener noreferrer">App Storeでダウンロード</a>
+            <ul class="hero-tags">
+                <li>基本無料</li>
+                <li>iOS 17以上</li>
+                <li>日本語・英語対応</li>
+            </ul>
         </div>
     </section>
 
-    <!-- スクリーンショットセクション -->
+    <!-- 2つのモード -->
+    <section id="modes" class="modes">
+        <div class="container">
+            <h2 class="section-title">楽しみ方は2つのモードで</h2>
+            <p class="section-subtitle">日記のように行った場所を残す「記録モード」と、聖地やスポットをめぐる「巡礼モード」。画面下のボタンでいつでも切り替えられます。</p>
+
+            <div class="modes-grid">
+                <div class="mode-card">
+                    <div class="mode-icon">📒</div>
+                    <h3>記録モード</h3>
+                    <p class="mode-target">行った場所を日記のように残したい方に</p>
+                    <ul>
+                        <li>ワンタップで現在地と日時を記録</li>
+                        <li>写真・メモ・一緒に行った人を添えて保存</li>
+                        <li>一覧・地図・カレンダーで振り返り</li>
+                        <li>ラベル・旅行・メンバーで整理</li>
+                    </ul>
+                </div>
+
+                <div class="mode-card pilgrimage">
+                    <div class="mode-icon">⛩️</div>
+                    <h3>巡礼モード</h3>
+                    <p class="mode-target">聖地巡礼やスタンプラリーを楽しみたい方に</p>
+                    <ul>
+                        <li>アニメ・映画の舞台や名所をめぐるコース</li>
+                        <li>スポットで記録するとスタンプを獲得</li>
+                        <li>「このスポットに訪れた◯人目」が分かる</li>
+                        <li>自分だけのオリジナルコースも作れる</li>
+                    </ul>
+                </div>
+            </div>
+
+            <p class="modes-note">どちらのモードでも中央の「ココキタ」ボタンで記録でき、記録データは両モードで共通です。</p>
+        </div>
+    </section>
+
+    <!-- スクリーンショットセクション（記録モードの使い方） -->
     <section id="screenshots" class="screenshots">
         <div class="container">
+            <span class="mode-pill">📒 記録モード</span>
             <h2 class="section-title">アプリの使い方</h2>
-            <p class="section-subtitle">シンプルで直感的な操作で、訪問記録を簡単に管理</p>
+            <p class="section-subtitle">シンプルな操作で、行った場所をしっかり残せます</p>
 
             <div class="screenshot-item">
-                <img src="images/kokokita_save.png" alt="ココキタ - ボタンを押すだけで記録" class="screenshot-image" loading="lazy">
+                <img src="images/kokokita_record.png" alt="ココキタ - ココキタボタンで記録" class="screenshot-image" loading="lazy">
                 <div class="screenshot-content">
                     <div class="screenshot-number">1</div>
                     <h3>ボタンを押すだけで<br>「いつ」「どこに」来たかを記録</h3>
-                    <p>ワンタップで現在地を記録。GPS座標、日時、住所が自動で保存されます。改ざん防止の暗号署名付きで、確実な証拠として残せます。</p>
+                    <p>中央の「ココキタ」ボタンをタップすると、GPSで現在地と日時をその場で記録。記録後は「そのまま保存」「情報を入力」「ココカモ」から次の操作を選べます。その場で作った記録には「証明付き」の印が付きます。</p>
                 </div>
             </div>
 
             <div class="screenshot-item">
-                <img src="images/kokokita_spot.png" alt="ココキタ - 周囲のスポットから選択" class="screenshot-image" loading="lazy">
+                <img src="images/kokokita_kokokamo.png" alt="ココキタ - ココカモ" class="screenshot-image" loading="lazy">
                 <div class="screenshot-content">
                     <div class="screenshot-number">2</div>
-                    <h3>周囲のスポットから選択して<br>自動入力</h3>
-                    <p>現在地周辺の施設や過去に記録した近くの場所を表示。タップするだけで場所情報を自動入力できるので、入力の手間を大幅に削減できます。</p>
+                    <h3>「ここかも？」<br>周辺の施設から選んで自動入力</h3>
+                    <p>「ココカモ」は現在地から半径100m以内の施設を一覧表示。タップするだけで施設名・住所・電話番号・カテゴリを記録に入れられます。施設名での絞り込みも可能です。</p>
                 </div>
             </div>
 
             <div class="screenshot-item">
-                <img src="images/kokokita_detail.png" alt="ココキタ - 簡単入力" class="screenshot-image" loading="lazy">
+                <img src="images/kokokita_edit.png" alt="ココキタ - 記録の編集" class="screenshot-image" loading="lazy">
                 <div class="screenshot-content">
                     <div class="screenshot-number">3</div>
-                    <h3>行った場所の情報を<br>簡単入力</h3>
-                    <p>写真、メモ、ラベルを追加して記録を充実させましょう。周辺施設の自動検索（ココカモ）で、施設情報も簡単に記録できます。</p>
+                    <h3>写真やメモ、一緒に行った人を<br>添えて記録を充実</h3>
+                    <p>タイトル・メモ・写真（最大4枚）に加えて、色付きの「ラベル」、おでかけ単位でまとめる「旅行」、一緒に行った「メンバー」を設定できます。「過去の記録からコピー」で以前の内容を流用することも。</p>
                 </div>
             </div>
 
             <div class="screenshot-item">
-                <img src="images/kokokita_list.png" alt="ココキタ - 簡単絞り込み" class="screenshot-image" loading="lazy">
+                <img src="images/kokokita_records_view.png" alt="ココキタ - 一覧・地図・カレンダー" class="screenshot-image" loading="lazy">
                 <div class="screenshot-content">
                     <div class="screenshot-number">4</div>
-                    <h3>行った場所を日付やキーワード、<br>ラベルで簡単絞り込み</h3>
-                    <p>豊富な検索機能で、過去の訪問記録を素早く見つけられます。日付範囲、ラベル、グループ、メンバー、キーワードなど、多彩な条件で絞り込み可能。</p>
+                    <h3>一覧・地図・カレンダーで<br>行った場所を振り返り</h3>
+                    <p>記録タブでは「一覧」「地図」「日付（カレンダー）」を切り替えて表示。キーワード、ラベル・旅行・メンバー・施設カテゴリ、期間など多彩な条件で絞り込めます。詳細画面では「近くの記録」「同じ旅行の記録」も表示されます。</p>
                 </div>
             </div>
 
             <div class="screenshot-item">
-                <img src="images/kokokita_map.png" alt="ココキタ - 地図表示" class="screenshot-image" loading="lazy">
+                <img src="images/kokokita_atozuke.png" alt="ココキタ - 後付け記録" class="screenshot-image" loading="lazy">
                 <div class="screenshot-content">
                     <div class="screenshot-number">5</div>
-                    <h3>今まで行った場所を<br>地図で表示</h3>
-                    <p>訪問記録を地図上で一目で確認。視覚的に訪問履歴を管理できるので、旅行の思い出や営業エリアの把握に最適です。</p>
+                    <h3>記録し忘れても大丈夫<br>後から「アトヅケ」記録</h3>
+                    <p>記録タブの「＋追加」から、日時と場所を指定して後から記録を作れます。場所は検索・地図タップのほか、写真の位置情報と撮影日時から取り込むことも可能。後付け記録には「後付け」バッジが付き、証明付き記録と区別されます。</p>
+                </div>
+            </div>
+
+            <div class="screenshot-item">
+                <img src="images/kokokita_auto_record.png" alt="ココキタ - 自動記録" class="screenshot-image" loading="lazy">
+                <div class="screenshot-content">
+                    <div class="screenshot-number">6</div>
+                    <h3>アプリを開かなくても<br>訪れた場所を「記録候補」に</h3>
+                    <p>自動記録をオンにすると、訪れた場所をiPhoneが自動で検知し、到着日時・滞在時間つきの「記録候補」として貯めておきます。あとでまとめて「記録する」か「却下」を選ぶだけ。自宅や職場など検知してほしくない場所は除外できます（初期設定はオフ）。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 聖地巡礼・コース -->
+    <section id="pilgrimage" class="screenshots pilgrimage">
+        <div class="container">
+            <span class="mode-pill pilgrim">⛩️ 巡礼モード</span>
+            <h2 class="section-title">聖地巡礼・スタンプラリー</h2>
+            <p class="section-subtitle">アニメ・映画の舞台や名所をまとめた「コース」をめぐって、スタンプを集めよう</p>
+
+            <div class="screenshot-item">
+                <img src="images/kokokita_course.png" alt="ココキタ - コース一覧" class="screenshot-image" loading="lazy">
+                <div class="screenshot-content">
+                    <div class="screenshot-number">1</div>
+                    <h3>多彩なテーマから<br>気になるコースを探す</h3>
+                    <p>歴史・文化、自然、アート・エンタメ、映画・ドラマ、旅行・観光、アニメ・漫画など、さまざまなテーマのコースを用意。近い順・更新日順・スポット数順などで並べ替えて探せます。新しいコースは自動で届き、「NEW」バッジでお知らせします。</p>
+                </div>
+            </div>
+
+            <div class="screenshot-item">
+                <img src="images/kokokita_course_detail.png" alt="ココキタ - コース詳細" class="screenshot-image" loading="lazy">
+                <div class="screenshot-content">
+                    <div class="screenshot-number">2</div>
+                    <h3>コース詳細で<br>スポットと達成状況をチェック</h3>
+                    <p>コース詳細では、スポットの一覧と地図、どこまで回ったかの達成状況をひと目で確認できます。気になるコースやスポットはお気に入りに登録しておけます。行きたいスポットを決めたら、あとは現地へ行くだけです。</p>
+                </div>
+            </div>
+
+            <div class="screenshot-item">
+                <img src="images/kokokita_stamp.png" alt="ココキタ - スタンプ獲得" class="screenshot-image" loading="lazy">
+                <div class="screenshot-content">
+                    <div class="screenshot-number">3</div>
+                    <h3>現地で記録して<br>スタンプをゲット</h3>
+                    <p>スポットの有効範囲内でココキタボタンを押せば「聖地巡礼達成！」。スタンプがもらえ、「このスポットに訪れた◯人目です」と到達順も分かります。全スポットを回れば「コース全制覇」。達成は写真や地図入りの画像でSNSにシェアできます。</p>
+                </div>
+            </div>
+
+            <div class="screenshot-item">
+                <img src="images/kokokita_my_course.png" alt="ココキタ - 自作コース" class="screenshot-image" loading="lazy">
+                <div class="screenshot-content">
+                    <div class="screenshot-number">4</div>
+                    <h3>自分だけの<br>オリジナルコースも作れる</h3>
+                    <p>タイトル・説明・カバー画像を設定し、スポットは場所名の検索、地図、写真の位置情報、自分の記録、緯度経度の直接入力から追加。達成とみなす「有効範囲」もコース全体・スポットごとに設定できます。</p>
+                </div>
+            </div>
+
+            <h3 class="sub-heading">巡礼をもっと楽しむ機能</h3>
+            <div class="capabilities-list">
+                <div class="capability-item">
+                    <h4>過去の記録からさかのぼって達成</h4>
+                    <p>コースの詳細を初めて開いたとき、以前の証明付き記録がスポットの近くにあれば、さかのぼって達成と認定されます。</p>
+                </div>
+
+                <div class="capability-item">
+                    <h4>スタンプ帳</h4>
+                    <p>集めたスタンプを一覧で表示。スタンプの背景は、自分の写真や訪問記録の写真に変えられます。</p>
+                </div>
+
+                <div class="capability-item">
+                    <h4>スポットを横断して一覧</h4>
+                    <p>すべてのコースのスポットを、コースをまたいで「近く / お気に入り / 行った / 都道府県別 / フォルダ」で表示。自分で作ったフォルダに整理もできます。</p>
+                </div>
+
+                <div class="capability-item">
+                    <h4>お気に入り・並べ替え</h4>
+                    <p>コースやスポットはお気に入りに登録可能。コースは近い順・更新日順・スポット数順・達成スポット数順などで並べ替えられます。</p>
+                </div>
+
+                <div class="capability-item">
+                    <h4>ツアーモード<span class="badge-premium">Premium</span></h4>
+                    <p>コースを「再生」すると、地図上でスポットを順番に自動でめぐります。説明文が1文字ずつ表示される演出つき。</p>
+                </div>
+
+                <div class="capability-item">
+                    <h4>シネマモード<span class="badge-premium">Premium</span></h4>
+                    <p>スポットの写真をスライドショーで次々に表示。表示時間や切り替えの速さも調整できます。</p>
                 </div>
             </div>
         </div>
@@ -1033,43 +1421,43 @@
     <section id="features" class="features">
         <div class="container">
             <h2 class="section-title">主な特徴</h2>
-            <p class="section-subtitle">あなたが「ココに来た」証拠を、確実に残せる訪問記録アプリです</p>
+            <p class="section-subtitle">「ココに来た」をかんたんに、確かに残せる訪問記録アプリです</p>
 
             <div class="features-grid">
                 <div class="feature-card">
-                    <div class="feature-icon">📸</div>
-                    <h3>写真とメモで記録を充実</h3>
-                    <p>訪問記録に最大4枚の写真とメモを添付可能。大切な思い出や業務記録を詳しく残せます。</p>
+                    <div class="feature-icon">👆</div>
+                    <h3>ワンタップ記録</h3>
+                    <p>ボタンひとつで、今いる場所と日時を記録。写真・メモ・施設情報はあとからいつでも追加できます。</p>
                 </div>
 
                 <div class="feature-card">
-                    <div class="feature-icon">🗺️</div>
-                    <h3>地図機能</h3>
-                    <p>地図で今まで訪れた場所をまとめて確認できます。視覚的に訪問履歴を管理できます。</p>
+                    <div class="feature-icon">✅</div>
+                    <h3>「本当に行った」の証明</h3>
+                    <p>その場でGPSを使って作った記録には「証明付き」の印。場所や日時が後から改ざんされていないことを確認できます。</p>
                 </div>
 
                 <div class="feature-card">
-                    <div class="feature-icon">🏷️</div>
-                    <h3>便利な整理機能</h3>
-                    <p>ラベル、グループ、メンバーで記録を分類。仕事、プライベート、旅行など、用途に応じて整理できます。</p>
+                    <div class="feature-icon">⛩️</div>
+                    <h3>聖地巡礼・スタンプラリー</h3>
+                    <p>コースのスポットを訪れるとスタンプがもらえます。何人目の到達者かも分かるので、めぐる楽しさが倍増。</p>
                 </div>
 
                 <div class="feature-card">
-                    <div class="feature-icon">🔍</div>
-                    <h3>近隣施設の自動検索</h3>
-                    <p>記録した場所の周辺施設を自動で検索（ココカモ）。施設名や住所、電話番号を簡単に記録できます。</p>
+                    <div class="feature-icon">🗂️</div>
+                    <h3>後から整理しやすい</h3>
+                    <p>ラベル・旅行・メンバーで分類し、一覧・地図・カレンダーで振り返り。テーマごとに「ブック」で分けることもできます。</p>
                 </div>
 
                 <div class="feature-card">
-                    <div class="feature-icon">🔒</div>
-                    <h3>プライバシー重視</h3>
-                    <p>すべてのデータはデバイス内のみに保存。クラウドやサーバーには一切送信されません。</p>
+                    <div class="feature-icon">📱</div>
+                    <h3>記録は端末内に保存</h3>
+                    <p>訪問記録や写真はiPhoneの中だけに保存。インターネットに接続していなくても記録できます。</p>
                 </div>
 
                 <div class="feature-card">
-                    <div class="feature-icon">✨</div>
-                    <h3>使いやすいインターフェース</h3>
-                    <p>シンプルで直感的な操作。訪問記録の作成から検索、フィルタリングまでスムーズに行えます。</p>
+                    <div class="feature-icon">🌐</div>
+                    <h3>日本語・英語に対応</h3>
+                    <p>iOS 17以上のiPhoneで利用可能。基本機能は無料で、すぐに使い始められます。</p>
                 </div>
             </div>
         </div>
@@ -1082,102 +1470,146 @@
 
             <div class="capabilities-list">
                 <div class="capability-item">
-                    <h4>改ざん防止の位置情報記録</h4>
-                    <p>訪問記録には暗号署名（P256 ECDSA）が付与され、後から位置情報や日時を変更できません。記録の信頼性が保証されます。</p>
+                    <h4>証明付き記録 / 後付け記録</h4>
+                    <p>その場で作った「証明付き記録」と、後から作った「後付け記録」をバッジで区別。証明付き記録の場所・日時は書き換えられないよう守られています。</p>
                 </div>
 
                 <div class="capability-item">
-                    <h4>偽装位置情報の検出</h4>
-                    <p>GPS偽装アプリや外部デバイスによる位置情報の偽装を自動検出。本当にその場所を訪れた記録だけを残せます。</p>
+                    <h4>位置情報の偽装対策</h4>
+                    <p>位置情報を偽装するソフトや外部GPS機器の使用を検出すると、記録は作成されません。本当に訪れた記録だけが残ります。</p>
                 </div>
 
                 <div class="capability-item">
-                    <h4>高精度なGPS記録</h4>
-                    <p>GPS座標の精度情報を記録し、タイムスタンプはUTC形式で保存。正確な訪問記録を残せます。</p>
+                    <h4>ブック<span class="badge-premium">複数作成はPremium</span></h4>
+                    <p>記録をテーマごとに分けて管理できる「ノート」のような仕組み。ブックごとに名前とカバーカラーを設定できます。</p>
                 </div>
 
                 <div class="capability-item">
-                    <h4>逆ジオコーディング</h4>
-                    <p>位置情報から自動で住所を取得。場所の特定がより簡単になります。</p>
+                    <h4>ラベル・旅行・メンバー</h4>
+                    <p>11色から選べるラベル、おでかけ単位の旅行、一緒に行ったメンバーで分類。各タグの詳細から、そのタグが付いた記録を一覧できます。</p>
                 </div>
 
                 <div class="capability-item">
-                    <h4>オフライン動作</h4>
-                    <p>インターネット接続なしでも完全に動作。いつでもどこでも記録を残せます。</p>
+                    <h4>ゴミ箱（30日間保存）</h4>
+                    <p>削除した記録はゴミ箱に30日間保存され、期間内なら復元できます。30日を過ぎると自動で完全削除されます。</p>
                 </div>
 
                 <div class="capability-item">
-                    <h4>高度な検索とフィルタリング</h4>
-                    <p>日付、ラベル、グループ、メンバー、キーワードなど、多彩な条件で記録を検索できます。</p>
+                    <h4>地図アプリ連携・共有</h4>
+                    <p>記録した場所を地図アプリで開いたり、SNSなどに共有したりできます。</p>
+                </div>
+
+                <div class="capability-item">
+                    <h4>オフラインでも記録</h4>
+                    <p>インターネットに接続していなくても記録機能はそのまま使えます。</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- セキュリティ -->
+    <!-- 安心・プライバシー -->
     <section id="security" class="security">
         <div class="container">
-            <h2 class="section-title">堅牢なセキュリティ</h2>
-            <p class="section-subtitle">あなたの訪問記録を確実に保護します</p>
+            <h2 class="section-title">安心のセキュリティとプライバシー</h2>
+            <p class="section-subtitle">あなたの訪問記録は、あなたのiPhoneの中で守られます</p>
 
             <div class="security-features">
                 <div class="security-feature">
-                    <h4>🔐 P256楕円曲線暗号</h4>
-                    <p>電子署名により記録の改ざんを防止</p>
+                    <h4>📱 記録は端末内に保存</h4>
+                    <p>訪問記録・写真・メモ・ラベルなどは、すべてデバイス内のみに保存されます</p>
                 </div>
 
                 <div class="security-feature">
-                    <h4>🔑 iOS Keychain</h4>
-                    <p>秘密鍵を安全に保管</p>
-                </div>
-
-                <div class="security-feature">
-                    <h4>📦 アプリサンドボックス</h4>
-                    <p>データを他のアプリから保護</p>
+                    <h4>🔐 電子署名で改ざん検出</h4>
+                    <p>証明付き記録の場所・日時にP256 ECDSAの電子署名を付与。秘密鍵はiOS Keychainで安全に保管</p>
                 </div>
 
                 <div class="security-feature">
                     <h4>✅ 位置情報ソース検証</h4>
-                    <p>GPS偽装を自動検出</p>
+                    <p>ソフトウェアによる位置偽装や外部アクセサリからの位置情報を検出</p>
+                </div>
+
+                <div class="security-feature">
+                    <h4>🕶️ 匿名データはオフ・削除可能</h4>
+                    <p>「◯人目」表示や人気コースの集計のため、巡礼スポットへの到達やコースの閲覧情報のみを匿名で送信。設定からいつでもオフにでき、送信済みデータの削除もできます</p>
                 </div>
             </div>
+
+            <p class="section-subtitle" style="margin-top: 3rem; margin-bottom: 0; font-size: 1rem;">
+                日常の訪問記録、GPS座標の履歴、写真、タイトル・メモなどがサーバーに送信されることはありません。<br>
+                詳しくは<a href="/privacy/" style="color: var(--white); text-decoration: underline;">プライバシーポリシー</a>をご覧ください。
+            </p>
+        </div>
+    </section>
+
+    <!-- 料金プラン -->
+    <section id="premium" class="premium">
+        <div class="container">
+            <h2 class="section-title">料金プラン</h2>
+            <p class="section-subtitle">基本機能は無料。もっと楽しみたい方は「ココキタ Premium」</p>
+
+            <div class="pricing-grid">
+                <div class="plan-card">
+                    <h3>無料プラン</h3>
+                    <p class="plan-desc">広告が表示されます</p>
+                    <ul>
+                        <li>ワンタップ記録・ココカモ</li>
+                        <li>後付け記録・自動記録</li>
+                        <li>一覧・地図・カレンダー・絞り込み</li>
+                        <li>聖地巡礼・スタンプラリー・自作コース</li>
+                    </ul>
+                </div>
+
+                <div class="plan-card featured">
+                    <h3>ココキタ Premium</h3>
+                    <p class="plan-desc">月額 / 年額 / 買い切りから選べます</p>
+                    <ul>
+                        <li>🚫 広告非表示</li>
+                        <li>📚 複数のブックを作成</li>
+                        <li>🎬 コース再生（ツアーモード・シネマモード）</li>
+                        <li>＋ 無料プランのすべての機能</li>
+                    </ul>
+                </div>
+            </div>
+
+            <p class="plan-note">機種変更時は「購入を復元」で引き継げます。料金はApp Storeのアプリページをご確認ください。</p>
         </div>
     </section>
 
     <!-- おすすめユーザー -->
-    <section id="recommended" class="recommended">
+    <section id="recommended" class="recommended capabilities">
         <div class="container">
             <h2 class="section-title">こんな方におすすめ</h2>
 
             <div class="user-types">
-                <div class="user-type">
-                    <div class="user-type-icon">💼</div>
-                    <p>営業や配達などの業務で訪問記録が必要な方</p>
+                <div class="user-type" style="background: var(--white);">
+                    <div class="user-type-icon">⛩️</div>
+                    <p>アニメや映画の聖地巡礼を楽しみたい方</p>
                 </div>
 
-                <div class="user-type">
+                <div class="user-type" style="background: var(--white);">
+                    <div class="user-type-icon">🏯</div>
+                    <p>お城や世界遺産、名所めぐりでスタンプを集めたい方</p>
+                </div>
+
+                <div class="user-type" style="background: var(--white);">
                     <div class="user-type-icon">✈️</div>
-                    <p>旅行やお出かけの記録を確実に残したい方</p>
+                    <p>旅行やお出かけの記録を手軽に残したい方</p>
                 </div>
 
-                <div class="user-type">
+                <div class="user-type" style="background: var(--white);">
                     <div class="user-type-icon">☕</div>
                     <p>お気に入りのお店やカフェを記録として整理したい方</p>
                 </div>
 
-                <div class="user-type">
+                <div class="user-type" style="background: var(--white);">
                     <div class="user-type-icon">👨‍👩‍👧‍👦</div>
                     <p>家族や友達との思い出を記録したい方</p>
                 </div>
 
-                <div class="user-type">
-                    <div class="user-type-icon">🔧</div>
-                    <p>現場作業の記録を改ざん不可能な形で保存したい方</p>
-                </div>
-
-                <div class="user-type">
-                    <div class="user-type-icon">📍</div>
-                    <p>位置情報の正確性が重要なアプリケーションを求める方</p>
+                <div class="user-type" style="background: var(--white);">
+                    <div class="user-type-icon">💼</div>
+                    <p>営業や現場作業で「いつ・どこに行ったか」を確かに残したい方</p>
                 </div>
             </div>
         </div>
@@ -1186,9 +1618,9 @@
     <!-- CTAセクション -->
     <section id="download" class="cta-section">
         <div class="container">
-            <img src="kokita_irodori_blue_icon.png" alt="ココキタアプリアイコン" class="cta-icon" loading="lazy">
+            <img src="kokita_irodori_icon.png" alt="ココキタアプリアイコン" class="cta-icon" loading="lazy">
             <h2>今すぐダウンロード</h2>
-            <p>あなたの大切な訪問記録を確実に残しましょう</p>
+            <p>「ココに来た」を残して、思い出もスタンプも集めよう</p>
             <a href="https://apps.apple.com/jp/app/id6755731775" class="cta-button" target="_blank" rel="noopener noreferrer">App Storeでダウンロード</a>
         </div>
     </section>
@@ -1201,7 +1633,7 @@
                 <a href="/terms/">利用規約</a>
                 <a href="/support/">サポート・お問い合わせ</a>
             </div>
-            <p class="copyright">&copy; 2025 ココキタ. All rights reserved.</p>
+            <p class="copyright">&copy; 2025-2026 ココキタ. All rights reserved.</p>
         </div>
     </footer>
 </body>
