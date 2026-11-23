@@ -1083,6 +1083,41 @@
             border-bottom: none;
         }
 
+        .plan-prices {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .plan-price {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 14px;
+            padding: 0.9rem 1rem;
+            text-align: center;
+        }
+
+        .plan-card:not(.featured) .plan-price {
+            background: var(--white);
+        }
+
+        .plan-price .price-label {
+            display: block;
+            font-size: 0.85rem;
+            opacity: 0.85;
+        }
+
+        .plan-price .price-value {
+            font-size: 1.8rem;
+            font-weight: 800;
+            line-height: 1.3;
+        }
+
+        .plan-price .price-unit {
+            font-size: 0.9rem;
+            margin-left: 0.15rem;
+        }
+
         .plan-note {
             text-align: center;
             color: var(--text-light);
@@ -1552,6 +1587,12 @@
                 <div class="plan-card">
                     <h3>無料プラン</h3>
                     <p class="plan-desc">広告が表示されます</p>
+                    <div class="plan-prices">
+                        <div class="plan-price">
+                            <span class="price-label">基本機能</span>
+                            <span class="price-value">無料</span>
+                        </div>
+                    </div>
                     <ul>
                         <li>ワンタップ記録・ココカモ</li>
                         <li>後付け記録・自動記録</li>
@@ -1563,6 +1604,16 @@
                 <div class="plan-card featured">
                     <h3>ココキタ Premium</h3>
                     <p class="plan-desc">月額 / 買い切りから選べます</p>
+                    <div class="plan-prices">
+                        <div class="plan-price">
+                            <span class="price-label">月額プラン</span>
+                            <span class="price-value">$1.99</span><span class="price-unit">/ 月</span>
+                        </div>
+                        <div class="plan-price">
+                            <span class="price-label">買い切りプラン</span>
+                            <span class="price-value">$19.99</span>
+                        </div>
+                    </div>
                     <ul>
                         <li>🚫 広告非表示</li>
                         <li>📚 複数のブックを作成</li>
@@ -1572,7 +1623,7 @@
                 </div>
             </div>
 
-            <p class="plan-note">機種変更時は「購入を復元」で引き継げます。料金はApp Storeのアプリページをご確認ください。</p>
+            <p class="plan-note">価格は米ドル（USD）表記です。日本円など各国・地域での価格はApp Storeのアプリページをご確認ください。<br>機種変更時は「購入を復元」で引き継げます。</p>
         </div>
     </section>
 
