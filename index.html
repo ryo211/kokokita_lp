@@ -215,6 +215,21 @@
             box-shadow: var(--shadow-lg);
         }
 
+        .guide-link-wrap {
+            text-align: center;
+            margin: -8px 0 32px;
+        }
+        .guide-link {
+            display: inline-block;
+            padding: 12px 22px;
+            border-radius: 999px;
+            border: 2px solid currentColor;
+            font-weight: 700;
+            text-decoration: none;
+        }
+        .guide-link:hover {
+            opacity: 0.8;
+        }
         .cta-button:hover {
             transform: translateY(-2px);
             box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
@@ -1160,6 +1175,7 @@
                 <li><a href="#modes" onclick="document.getElementById('menu-toggle').checked = false">2つのモード</a></li>
                 <li><a href="#screenshots" onclick="document.getElementById('menu-toggle').checked = false">使い方</a></li>
                 <li><a href="#pilgrimage" onclick="document.getElementById('menu-toggle').checked = false">聖地巡礼</a></li>
+                <li><a href="https://kokokita-web.irodoriq.com/">巡礼ガイド（全コース）</a></li>
                 <li><a href="#features" onclick="document.getElementById('menu-toggle').checked = false">特徴</a></li>
                 <li><a href="#capabilities" onclick="document.getElementById('menu-toggle').checked = false">機能</a></li>
                 <li><a href="#security" onclick="document.getElementById('menu-toggle').checked = false">安心・プライバシー</a></li>
@@ -1226,6 +1242,7 @@
                     <ul class="nav-links">
                         <li><a href="#screenshots">使い方</a></li>
                         <li><a href="#pilgrimage">聖地巡礼</a></li>
+                        <li><a href="https://kokokita-web.irodoriq.com/">巡礼ガイド</a></li>
                         <li><a href="#features">特徴</a></li>
                         <li><a href="#capabilities">機能</a></li>
                         <li><a href="#premium">料金</a></li>
@@ -1380,6 +1397,9 @@
             <span class="mode-pill pilgrim">⛩️ 巡礼モード</span>
             <h2 class="section-title">聖地巡礼・スタンプラリー</h2>
             <p class="section-subtitle">アニメ・映画の舞台や名所をまとめた「コース」をめぐって、スタンプを集めよう</p>
+            <p class="guide-link-wrap">
+                <a href="https://kokokita-web.irodoriq.com/" class="guide-link">アプリで巡れるコースをWebで見る（巡礼ガイド）→</a>
+            </p>
 
             <div class="screenshot-item">
                 <img src="images/kokokita_course.png" alt="ココキタ - コース一覧" class="screenshot-image" loading="lazy">

@@ -1,4 +1,20 @@
 User-agent: *
 Allow: /
 
+# AI アシスタント・検索のクローラーも許可する(巡礼ガイドを引用してもらうため)
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
 Sitemap: https://kokokita.irodoriq.com/sitemap.xml
